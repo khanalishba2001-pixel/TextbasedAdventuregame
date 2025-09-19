@@ -1,0 +1,84 @@
+ <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Text Adventure Game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="5" fill="#062033"/><path d="M7 11h10M7 15h6M8 7h8" stroke="#7dd3fc" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <h1>Text Adventure Game</h1>
+        <div class="subtitle">Use the direction buttons or type commands. Examples: <code>go north</code>, <code>take key</code>, <code>attack goblin</code>, <code>use key</code></div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div>
+        <div class="card">
+          <div id="log" aria-live="polite"></div>
+          <div class="controls">
+            <input id="cmd" type="text" placeholder="Type a command (eg. look, go north, take apple)" />
+            <button id="enter" class="btn">Enter</button>
+          </div>
+
+          <div class="row">
+            <button class="btn small-btn" data-dir="north">North</button>
+            <button class="btn small-btn" data-dir="south">South</button>
+            <button class="btn small-btn" data-dir="east">East</button>
+            <button class="btn small-btn" data-dir="west">West</button>
+            <button class="btn small-btn" id="look">Look</button>
+            <button class="btn small-btn" id="inv">Inventory</button>
+            <button class="btn small-btn" id="restart">Restart</button>
+          </div>
+
+          <div class="command-hint">Type <code>help</code> for a list of commands. Winning: find the <strong>Golden Idol</strong> and bring it to the <em>Altar</em>. Losing: health reaches 0.</div>
+        </div>
+
+        <div class="card">
+          <h3>Game Log Controls</h3>
+          <div class="links">
+            <button id="export" class="btn small-btn">Export Log</button>
+            <button id="clear-log" class="btn small-btn">Clear Log</button>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card panel">
+          <h3>Player</h3>
+          <div class="stat"><strong id="player-name">Adventurer</strong></div>
+          <div class="stat-row">
+            <div class="stat">HP: <span id="hp">10</span></div>
+            <div class="stat">Attack: <span id="atk">2</span></div>
+          </div>
+
+          <h3>Current Room</h3>
+          <div class="stat" id="room-name">—</div>
+          <div class="room-desc" id="room-desc">—</div>
+
+          <h3>Inventory</h3>
+          <div class="inv" id="inventory"></div>
+        </div>
+
+        <div class="card panel">
+          <h3>Rules & Interactions</h3>
+          <ul>
+            <li>Move using buttons or <code>go &lt;direction&gt;</code></li>
+            <li>Pick up: <code>take &lt;item&gt;</code></li>
+            <li>Use items: <code>use &lt;item&gt;</code></li>
+            <li>Attack: <code>attack &lt;enemy&gt;</code></li>
+            <li>Talk: <code>talk &lt;name&gt;</code></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
